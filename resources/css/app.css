@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+    --color-latar: #F7F2EA;
+    --color-tua: #3E2C22;
+    --color-karamel: #9C6B43;
+    --color-sage: #7D8F69;
+    --color-garis: #E5D8C5;
+    --color-merah: #B4533F;
+    --font-judul: "Playfair Display", Georgia, serif;
+    --font-sans: "Lora", Georgia, serif;
+}
+
+@layer components {
+    .btn { @apply inline-block cursor-pointer rounded-lg bg-karamel px-5 py-2.5 text-center text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md; }
+    .btn-gelap { @apply bg-tua; }
+    .btn-terang { @apply bg-garis text-tua; }
+    .btn-putih { @apply bg-white text-tua; }
+    .btn-merah { @apply bg-merah; }
+    .btn-sage { @apply bg-sage; }
+    .kartu { @apply rounded-2xl border border-garis bg-white p-4 shadow-sm; }
+    .angkat { @apply transition duration-300 hover:-translate-y-1.5 hover:shadow-xl; }
+    .input { @apply mt-1 w-full rounded-lg border border-garis bg-white px-3 py-2.5 text-sm font-normal outline-none focus:border-karamel focus:ring-2 focus:ring-karamel/30; }
+    .judul { @apply font-judul text-3xl font-bold; }
+    .garis-judul { @apply mt-2 h-1 w-16 rounded bg-karamel; }
+    .label { @apply inline-block rounded-full px-3 py-1 text-xs font-bold; }
+}
+
+@keyframes muncul { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+main > * { animation: muncul .5s ease backwards; }
+main > dialog:not([open]) { display: none; }
